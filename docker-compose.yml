@@ -1,0 +1,39 @@
+# เริ่มใช้งาน:  cp .env.example .env  (แก้รหัสผ่าน)  แล้วรัน  docker compose up -d --build
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: serverguard
+      MARIADB_USER: serverguard
+      MARIADB_PASSWORD: ${DB_PASS:?กรุณาตั้งค่า DB_PASS ในไฟล์ .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:?กรุณาตั้งค่า DB_ROOT_PASS ในไฟล์ .env}
+      TZ: Asia/Bangkok
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      # สร้างตารางและบัญชี admin เริ่มต้นให้ตอนเริ่มครั้งแรกเท่านั้น
+      - ./database/serverguard.sql:/docker-entrypoint-initdb.d/01-serverguard.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: serverguard
+      DB_USER: serverguard
+      DB_PASS: ${DB_PASS}
+      TZ: Asia/Bangkok
+
+volumes:
+  db_data:

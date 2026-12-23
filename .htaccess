@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(\.env.*|\.dockerignore|Dockerfile|reset_password\.php|.*\.(md|yml|sql|ini))$">
+    Require all denied
+</FilesMatch>

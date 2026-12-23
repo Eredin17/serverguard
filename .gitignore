@@ -1,0 +1,67 @@
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.local
+.env.production
+!.env.example
+
+# ==============================
+# PHP
+# ==============================
+/vendor/
+*.log
+*.cache
+
+# ==============================
+# JavaScript / Node.js
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+.pnpm-debug.log*
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ==============================
+# Docker
+# ==============================
+docker-volumes/
+*.pid
+
+# ==============================
+# Database temporary files
+# ==============================
+*.bak
+*.tmp
+*.dump
+*.ibd
+*.ibdata*
+*.ib_logfile*
+
+# ==============================
+# IDE & Editor
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Build files
+# ==============================
+dist/
+build/
+coverage/

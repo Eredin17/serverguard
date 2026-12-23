@@ -1,0 +1,1 @@
+</section><footer>ระบบบันทึกห้อง Server</footer></main></div><script src="<?= $prefix ?>assets/js/app.js?v=<?= filemtime(__DIR__ . "/../assets/js/app.js") ?>"></script></body></html>
